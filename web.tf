@@ -8,19 +8,21 @@ moved {
 }
 
 resource "docker_container" "web" {
-  name  = var.web_container_name
+  for_each = var.web_containers
+
+  name  = each.key
   image = docker_image.web.image_id
 
   lifecycle {
     precondition {
-      condition     = var.porta != 5432
+      condition     = each.value != 5432
       error_message = "A porta 5432 é reservada para o Postgres."
     }
   }
 
   ports {
     internal = 80
-    external = var.porta
+    external = each.value
   }
 
   networks_advanced {

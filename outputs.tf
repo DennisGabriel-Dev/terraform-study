@@ -1,3 +1,6 @@
 output "application_url" {
-  value = "URL do app disponível em: http://localhost:${var.porta}"
+  value = {
+    for nome, porta in var.web_containers :
+    nome => "http://localhost:${porta}"
+  }
 }
