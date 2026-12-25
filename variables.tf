@@ -32,6 +32,11 @@ variable "web_containers" {
     condition     = alltrue([for porta in var.web_containers : porta >= 1024 && porta <= 65535])
     error_message = "A porta deve estar entre 1024 e 65535."
   }
+
+  validation {
+    condition     = length(distinct(values(var.web_containers))) == length(var.web_containers)
+    error_message = "Cada container precisa de uma porta diferente"
+  }
 }
 
 variable "db_password" {
