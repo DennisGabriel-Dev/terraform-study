@@ -35,13 +35,18 @@ terraform {
 
 provider "docker" {}
 
-resource "docker_image" "nginx" {
+resource "docker_image" "web" {
   name = "nginx:alpine"
+}
+
+moved {
+  from = docker_image.nginx
+  to   = docker_image.web
 }
 
 resource "docker_container" "web" {
   name  = var.web_container_name
-  image = docker_image.nginx.image_id
+  image = docker_image.web.image_id
 
   lifecycle {
     precondition {
@@ -53,5 +58,47 @@ resource "docker_container" "web" {
   ports {
     internal = 80
     external = var.porta
+  }
+
+  networks_advanced {
+    name = docker_network.app.name
+  }
+}
+
+
+variable "db_password" {
+  type        = string
+  description = "Senha do Postgres"
+  sensitive   = true
+}
+
+resource "docker_network" "app" {
+  name = "app-network"
+}
+
+resource "docker_volume" "db_data" {
+  name = "db-data"
+}
+
+resource "docker_image" "postgres" {
+  name = "postgres:17-alpine"
+}
+
+resource "docker_container" "db" {
+  name  = "my-postgres"
+  image = docker_image.postgres.image_id
+
+  env = [
+    "POSTGRES_PASSWORD=${var.db_password}",
+    "POSTGRES_DB=db_postgres"
+  ]
+
+  networks_advanced {
+    name = docker_network.app.name
+  }
+
+  volumes {
+    volume_name    = docker_volume.db_data.name
+    container_path = "/var/lib/postgresql/data"
   }
 }
