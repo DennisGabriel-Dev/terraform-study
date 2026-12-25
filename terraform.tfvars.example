@@ -1,2 +1,6 @@
-web_container_name = "web"
-db_password        = "db_password"
+web_containers = {
+  web   = 5000
+  admin = 5002
+}
+
+db_password = "troque-esta-senha"
