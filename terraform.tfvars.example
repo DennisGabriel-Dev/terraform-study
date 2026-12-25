@@ -1,0 +1,2 @@
+web_container_name = "web"
+db_password        = "db_password"
