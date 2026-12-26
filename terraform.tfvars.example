@@ -4,3 +4,4 @@ web_containers = {
 }
 
 db_password = "troque-esta-senha"
+db_staging_password = "senha-de-staging"

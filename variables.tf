@@ -27,3 +27,9 @@ variable "db_password" {
   description = "Senha do Postgres"
   sensitive   = true
 }
+
+variable "db_staging_password" {
+  type        = string
+  description = "Senha do Postgres de STAGING"
+  sensitive   = true
+}
