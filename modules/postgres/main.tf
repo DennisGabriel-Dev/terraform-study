@@ -6,7 +6,7 @@ resource "docker_volume" "db_data" {
 }
 
 resource "docker_image" "postgres" {
-  name         = "postgres:17-alpine"
+  name        = "postgres:17-alpine"
   keep_locally = true
 }
 
