@@ -1,5 +1,8 @@
 resource "docker_volume" "db_data" {
   name = var.volume_name
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "docker_image" "postgres" {
