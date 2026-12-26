@@ -1,26 +1,22 @@
-resource "docker_volume" "db_data" {
-  name = "db-data"
+moved {
+  from = docker_volume.db_data
+  to   = module.db.docker_volume.db_data
 }
 
-resource "docker_image" "postgres" {
-  name = "postgres:17-alpine"
+moved {
+  from = docker_image.postgres
+  to   = module.db.docker_image.postgres
 }
 
-resource "docker_container" "db" {
-  name  = "my-postgres"
-  image = docker_image.postgres.image_id
+moved {
+  from = docker_container.db
+  to   = module.db.docker_container.db
+}
 
-  env = [
-    "POSTGRES_PASSWORD=${var.db_password}",
-    "POSTGRES_DB=db_postgres"
-  ]
-
-  networks_advanced {
-    name = docker_network.app.name
-  }
-
-  volumes {
-    volume_name    = docker_volume.db_data.name
-    container_path = "/var/lib/postgresql/data"
-  }
+module "db" {
+  source         = "./modules/postgres"
+  password       = var.db_password
+  container_name = "my-postgres"
+  volume_name    = "db-data"
+  network_name   = docker_network.app.name
 }
